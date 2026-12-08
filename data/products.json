@@ -1,0 +1,7 @@
+{
+  "search_matching": [
+    { "term": "Top" },
+    { "term": "Jeans" }
+  ],
+  "search_no_match": "zzzqqxxnotaproduct"
+}

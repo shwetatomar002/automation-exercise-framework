@@ -1,0 +1,19 @@
+{
+  "messages": {
+    "login_error": "Your email or password is incorrect!",
+    "signup_existing_email": "Email Address already exist!"
+  },
+  "wrong_password": "Wrong@12345",
+  "login_negative": [
+    {
+      "id": "unregistered_email",
+      "email": "no.such.user.qa.check@example.com",
+      "password": "Test@12345"
+    },
+    {
+      "id": "unregistered_email_other_password",
+      "email": "unknown.account.qa@example.com",
+      "password": "Another@6789"
+    }
+  ]
+}
