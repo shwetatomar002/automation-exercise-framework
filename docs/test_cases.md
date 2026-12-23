@@ -17,7 +17,7 @@ Every failure is classified (application defect / site or network / advert overl
 | TC-05 | R4 | Log in with an unregistered e-mail | Same error message; user stays logged out | Negative | Regression | test_login_logout.py |
 | TC-06 | R2 | Register with an existing e-mail | "Email already exists" message; no second account | Negative | Regression | test_registration.py |
 | TC-07 | R1 | Submit sign-up form with empty mandatory fields | Form not submitted; stays on page | Negative | Regression | test_registration.py |
-| TC-08 | R6 | Search with a term that matches products | Only matching products listed | Positive | Smoke | test_product_search.py |
+| TC-08 | R6 | Search with a term that matches products | Every listed product matches the term by name or category | Positive | Smoke | test_product_search.py |
 | TC-09 | R6 | Search with a term that matches nothing | No product listed | Negative | Regression | test_product_search.py |
 | TC-10 | R7 | Open a product detail page | Name, price and availability shown | Positive | Regression | test_product_search.py |
 | TC-11 | R8 | Add one product to the cart. Pre: cart empty | Cart holds the product, quantity 1 | Positive | Smoke | Week 9 |
