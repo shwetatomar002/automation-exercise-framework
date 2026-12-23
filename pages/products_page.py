@@ -38,6 +38,9 @@ class ProductsPage(BasePage):
     def result_count(self) -> int:
         return len(self.result_names())
 
+    def result_links(self) -> list:
+        return [e.get_attribute("href") for e in self.find_all(self.VIEW_PRODUCT_LINKS)]
+
     def open_product(self, index: int = 0):
         from pages.product_detail_page import ProductDetailPage
         links = self.find_all(self.VIEW_PRODUCT_LINKS)

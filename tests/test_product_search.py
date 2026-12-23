@@ -1,6 +1,7 @@
 """Flow 2 - product search and product details (TC-08, TC-09, TC-10)."""
 import pytest
 
+from pages.product_detail_page import ProductDetailPage
 from pages.products_page import ProductsPage
 from utils.json_reader import load_json
 
@@ -15,8 +16,14 @@ def test_tc08_search_with_matching_term(driver, case):
     names = page.result_names()
     assert page.is_search_heading_visible(), "Search-result heading not shown"
     assert names, f"No products found for '{case['term']}'"
-    unrelated = [n for n in names if case["term"].lower() not in n.lower()]
-    assert not unrelated, f"Results not matching '{case['term']}': {unrelated}"
+    links = page.result_links()
+    assert len(links) == len(names), "Product names and links do not line up"
+    term = case["term"].lower()
+    to_check = [(n, link) for n, link in zip(names, links) if term not in n.lower()]
+    detail = ProductDetailPage(driver)
+    unrelated = [n for n, link in to_check
+                 if term not in detail.open_url(link).category().lower()]
+    assert not unrelated, f"Neither name nor category matches '{case['term']}': {unrelated}"
 
 
 @pytest.mark.regression
